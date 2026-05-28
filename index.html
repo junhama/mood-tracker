@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mood Tracker — 毎日の気分を記録</title>
+  <meta name="description" content="簡単に気分を記録し、感情の変化を可視化するプライバシーファーストのPWA。すべてのデータはデバイス内で完結します。">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mood Tracker">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%237c3aed'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white'%3E😊%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a href="#main" class="skip-link">メインコンテンツへ</a>
+
+  <header>
+    <h1>Mood Tracker</h1>
+    <div class="header-actions">
+      <button id="exportBtn" aria-label="データをエクスポート" title="エクスポート">📥</button>
+      <button id="viewToggle" aria-label="ビュー切り替え" title="ビュー切替">📊</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 今日の気分入力 -->
+    <section id="entrySection" class="card" aria-label="気分入力">
+      <h2>今日の気分は？</h2>
+      <div class="mood-selector" id="moodSelector" role="radiogroup" aria-label="気分を選択">
+        <button class="mood-btn" data-value="1" data-label="とても悪い" role="radio" aria-checked="false" aria-label="とても悪い">
+          <span aria-hidden="true">😣</span><span>とても悪い</span>
+        </button>
+        <button class="mood-btn" data-value="2" data-label="悪い" role="radio" aria-checked="false" aria-label="悪い">
+          <span aria-hidden="true">😟</span><span>悪い</span>
+        </button>
+        <button class="mood-btn" data-value="3" data-label="普通" role="radio" aria-checked="false" aria-label="普通">
+          <span aria-hidden="true">😐</span><span>普通</span>
+        </button>
+        <button class="mood-btn" data-value="4" data-label="良い" role="radio" aria-checked="false" aria-label="良い">
+          <span aria-hidden="true">🙂</span><span>良い</span>
+        </button>
+        <button class="mood-btn" data-value="5" data-label="とても良い" role="radio" aria-checked="false" aria-label="とても良い">
+          <span aria-hidden="true">😄</span><span>とても良い</span>
+        </button>
+      </div>
+      <div class="entry-meta">
+        <label for="noteInput" class="sr-only">メモ（任意）</label>
+        <textarea id="noteInput" placeholder="メモ（任意）" rows="2" aria-label="メモ"></textarea>
+        <button id="saveBtn" class="primary-btn" disabled>記録する</button>
+        <p id="todayStatus" class="status-text" aria-live="polite">気分を選んで記録しましょう</p>
+      </div>
+    </section>
+
+    <!-- 週間/月間グラフ -->
+    <section id="chartSection" class="card" aria-label="気分の推移グラフ">
+      <div class="chart-header">
+        <h2>推移</h2>
+        <div class="chart-toggle" role="tablist" aria-label="表示期間">
+          <button class="chart-mode active" data-mode="week" role="tab" aria-selected="true">週間</button>
+          <button class="chart-mode" data-mode="month" role="tab" aria-selected="false">月間</button>
+        </div>
+      </div>
+      <canvas id="moodChart" width="600" height="280" aria-label="気分の推移グラフ"></canvas>
+    </section>
+
+    <!-- エントリ一覧 -->
+    <section id="entriesSection" class="card" aria-label="記録一覧">
+      <h2>記録一覧</h2>
+      <div id="entriesList" role="list"></div>
+    </section>
+  </main>
+
+  <!-- 投げ銭エリア -->
+  <footer aria-label="サポート">
+    <p>このアプリが気に入ったら<br>☕ コーヒー1杯分のサポートをお願いします</p>
+    <div class="donate-buttons">
+      <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="donate-btn ko-fi-btn" aria-label="Ko-fiでサポート">
+        ☕ Buy me a coffee
+      </a>
+      <a href="https://www.buymeacoffee.com/" target="_blank" rel="noopener noreferrer" class="donate-btn bmc-btn" aria-label="Buy Me a Coffeeでサポート">
+        🍺 Buy Me a Coffee
+      </a>
+    </div>
+    <p class="footer-note">
+      データはすべてお使いのデバイスに保存されます。サーバーには一切送信されません。
+    </p>
+  </footer>
+
+  <!-- 削除確認モーダル -->
+  <div id="deleteModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-content">
+      <h3 id="deleteModalTitle">記録を削除しますか？</h3>
+      <p>この操作は取り消せません。</p>
+      <div class="modal-actions">
+        <button id="cancelDelete" class="cancel-btn">キャンセル</button>
+        <button id="confirmDelete" class="confirm-btn">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
